@@ -1,0 +1,18 @@
+name: hello-react
+
+services:
+  app:
+    container_name: hello-react
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "3100:3000"
+    volumes:
+      # ソースコードをマウントしてホットリロードを有効にする
+      - ..:/app
+      # node_modules はコンテナ内のものを使う（ホストと混在させない）
+      - /app/node_modules
+    environment:
+      # Windows環境でのファイル変更検知にポーリングを使用する
+      - CHOKIDAR_USEPOLLING=true
